@@ -1,0 +1,25 @@
+name: Terraform Validate
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  validar-codigo:
+    runs-on: ubuntu-latest # El robot de GitHub usará un Ubuntu limpio
+    steps:
+      # Paso 1: Descargar nuestro código al entorno del robot
+      - name: Checkout del código
+        uses: actions/checkout@v3
+
+      # Paso 2: Instalar Terraform en el entorno del robot
+      - name: Configurar Terraform
+        uses: hashicorp/setup-terraform@v2
+
+      # Paso 3: Inicializar (descargar plugins como hicimos en LocalStack)
+      - name: Terraform Init
+        run: terraform init -backend=false
+
+      # Paso 4: Validar que no hay errores de sintaxis
+      - name: Terraform Validate
+        run: terraform validate
