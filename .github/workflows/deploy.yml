@@ -2,16 +2,16 @@ name: Deploy a LocalStack
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main" ] 
 
 jobs:
   despliegue:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest 
     steps:
       - name: Checkout del código
-        uses: actions/checkout@v3
+        uses: actions/checkout@v3 
 
-      # Arrancamos el mismo contenedor Docker que usaste en tu máquina
+      # Arrancamos el mismo contenedor Docker que usasmos en nuestra máquina
       - name: Arrancar LocalStack
         run: docker run -d --name localstack_directo -p 4566:4566 localstack/localstack:2.3.2
 
