@@ -1,0 +1,33 @@
+name: Deploy a LocalStack
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  despliegue:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v3
+
+      # Arrancamos el mismo contenedor Docker que usaste en tu máquina
+      - name: Arrancar LocalStack
+        run: docker run -d --name localstack_directo -p 4566:4566 localstack/localstack:2.3.2
+
+      # Esperamos unos segundos para que LocalStack termine de encenderse
+      - name: Esperar a LocalStack
+        run: sleep 15
+
+      - name: Configurar Terraform
+        uses: hashicorp/setup-terraform@v2
+
+      # Ejecutamos los comandos que ya conoces
+      - name: Terraform Init
+        run: terraform init
+
+      - name: Terraform Plan
+        run: terraform plan
+
+      - name: Terraform Apply
+        run: terraform apply -auto-approve
